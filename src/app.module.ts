@@ -16,7 +16,7 @@ import { Enrollment } from "./enrollments/entities/enrollment.entity";
       useFactory: (config: ConfigService) => ({
         type: "postgres",
         host: config.get<string>("DB_HOST", "localhost"),
-        port: config.get<number>("DB_PORT", 5432),
+        port: Number(config.get("DB_PORT", 5432)),
         username: config.get<string>("DB_USER", "enrollments_user"),
         password: config.get<string>("DB_PASSWORD", "enrollments_password"),
         database: config.get<string>("DB_NAME", "enrollments_db"),
